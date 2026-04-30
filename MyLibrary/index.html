@@ -1,0 +1,163 @@
+﻿
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مكتبتي </title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <section id="welcome-screen" class="screen">
+        <div class="hero-content">
+            <h1>أهلاً بك في مكتبتي  </h1>
+            <p>  مشروع خاص بطلبة قسم الذكاء الاصطناعي</p>
+            <button class="main-btn" onclick="showStep2()">ادخل للمكتبة</button>
+        </div>
+    </section>
+    <section id="login-screen" class="screen hidden">
+        <div class="form-container">
+            <h2>تسجيل دخول الزائر</h2>
+            <input type="text" id="userName" placeholder="الاسم الكامل">
+            <input type="text" id="userJob" placeholder="المهنة (مثلاً: طالب،  ...)">
+            <button class="main-btn" onclick="showLibrary()">تأكيد الدخول</button>
+        </div>
+    </section>
+
+    <section id="library-screen" class="screen hidden">
+        <header class="lib-header">
+            <h1 id="welcome-msg"></h1>
+            <p style="text-align: center; color: #6f4e37;">(اضغط على غلاف الكتاب لتظهر لك التفاصيل ورأيي)</p>
+        </header>
+        <main class="library-grid">
+            <div class="book-card" onclick="showOpinion('khaldun')"><img src="images/b1.jpg"><h3>مقدمة ابن خلدون</h3></div>
+            <div class="book-card" onclick="showOpinion('kant')"><img src="images/b2.jpg"><h3>نقد العقل المحض</h3></div>
+            <div class="book-card" onclick="showOpinion('wardi')"><img src="images/b3.jpg"><h3>مهزلة العقل البشري</h3></div>
+            <div class="book-card" onclick="showOpinion('mohtaram')"><img src="images/b4.jpg"><h3>حضرة المحترم</h3></div>
+            <div class="book-card" onclick="showOpinion('what_next')"><img src="images/b5.jpg"><h3>ماذا بعد؟</h3></div>
+            <div class="book-card" onclick="showOpinion('hist1')"><img src="images/hist1.jpg"><h3>البداية والنهاية</h3></div>
+            <div class="book-card" onclick="showOpinion('lang1')"><img src="images/lang1.jpg"><h3>القاموس المحيط</h3></div>
+            <div class="book-card" onclick="showOpinion('lit1')"><img src="images/lit1.jpg"><h3>ديوان المتنبي</h3></div>
+            <div class="book-card" onclick="showOpinion('religion1')"><img src="images/religion1.jpg"><h3>الرحيق المختوم</h3></div>
+            <div class="book-card" onclick="showOpinion('scil')"><img src="images/scil.jpg"><h3>تاريخ موجز للزمن</h3></div>
+            <div class="book-card" onclick="showOpinion('sophie')"><img src="images/sophie.jpg"><h3>عالم صوفي</h3></div>
+            <div class="book-card" onclick="showOpinion('tech1')"><img src="images/tech1.jpg"><h3>القانون في الطب</h3></div>
+            <div class="book-card" onclick="showOpinion('art1')"><img src="images/art1.jpg"><h3>قصة الفن</h3></div>
+        </main>
+    </section>
+    <div id="opinion-modal" class="modal hidden" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <h2 id="modal-title"></h2>
+            <p id="modal-text"></p>
+            <div style="margin-top: 20px;">
+                <a id="read-link" href="#" target="_blank" class="read-btn">اقرأ الكتاب الآن</a>
+                <button class="close-btn" onclick="closeModal()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+    <footer class="footer-note">تم تصميم هذه الصفحة بواسطة  طلبة قسم الذكاء الاصطناعي</footer>
+
+    <script>
+        window.onload = function () {
+            let password = prompt("الرجاء إدخال رمز الدخول للمكتبة:");
+            if (password !== "2026") {
+                alert("الرمز خاطئ!");
+                document.body.innerHTML = "<div style='text-align:center; margin-top:100px; font-family:Cairo, sans-serif;'><h1>عذراً، الوصول غير مصرح به</h1></div>";
+            }
+        }
+        function showStep2() {
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('login-screen').classList.remove('hidden');
+        }
+        function showLibrary() {
+            let name = document.getElementById('userName').value || "زائرنا";
+            let job = document.getElementById('userJob').value || "محب المعرفة";
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('library-screen').classList.remove('hidden');
+            document.getElementById('welcome-msg').innerText = "مرحباً يا " + name + " (" + job + ")";
+        }
+        function showOpinion(bookId) {
+            let title = ""; let opinion = ""; let link = ""; let summary = "";
+
+            if (bookId === 'khaldun') {
+                title = "مقدمة ابن خلدون";
+                opinion = "رأيي: عمل عبقري أسس لعلم الاجتماع الحديث بذكاء منقطع النظير.";
+                link = "https://www.hindawi.org/books/94108740/";
+                summary = "يتناول الكتاب ظواهر الاجتماع البشري وقوانين العمران، حيث يشرح ابن خلدون بعبقرية كيفية نشوء الدول من مرحلة البداوة وصولاً إلى الترف والحضارة ثم السقوط، معللاً ذلك بمفهوم العصبية القوية التي تجمع الجماعات البشرية وتمنحها القوة والسيادة السياسية عبر التاريخ.";
+            } else if (bookId === 'kant') {
+                title = "نقد العقل المحض";
+                opinion = "رأيي: هذا الكتاب هو القمة التي يجب على كل متفلسف تسلقها لفهم حدود عقله.";
+                link = "https://www.hindawi.org/books/14295487/";
+                summary = "يعتبر إيمانويل كانت في هذا العمل أن المعرفة لا تنبع من التجربة وحدها، بل من تداخل الحواس مع قوالب عقلية فطرية. يسعى الكتاب لتحديد حدود العقل البشري وما يمكنه معرفته فعلاً، وما يقع خارج نطاقه، مما أحدث ثورة كوبرنيكية في تاريخ الفلسفة الغربية المعاصرة.";
+            } else if (bookId === 'wardi') {
+                title = "مهزلة العقل البشري";
+                opinion = "رأيي: نقد اجتماعي لاذع يضع يدك على جراح المجتمع بأسلوب بسيط وعميق.";
+                link = "https://www.noor-book.com/كتاب-مهزلة-العقل-البشري-pdf";
+                summary = "يحلل الدكتور علي الوردي في هذا الكتاب الصراع القيمي في الشخصية العربية بين قيم البداوة وقيم الحضارة. يناقش بجرأة كيف يخدع الإنسان نفسه بمبررات منطقية لأفعال نابعة من اللاوعي، وكيف يتأثر سلوك الأفراد بالموروثات التاريخية والاجتماعية التي تعيق التطور والتقدم الفكري في مجتمعاتنا.";
+            } else if (bookId === 'mohtaram') {
+                title = "حضرة المحترم";
+                opinion = "رأيي: تجسيد مذهل لصراع الإنسان مع طموحه والزمن الذي يسرق العمر.";
+                link = "https://www.hindawi.org/books/39148057/";
+                summary = "يروي نجيب محفوظ قصة عثمان بيومي، الموظف الذي كرس حياته بالكامل للوصول إلى منصب 'المدير العام'. الكتاب يعكس كيف يمكن للطموح الوظيفي أن يصبح ديناً يحرم الإنسان من مباهج الحياة والأسرة، وفي النهاية يكتشف البطل أن العمر قد ضاع في مطاردة سراب الوظيفة والدرجات الإدارية.";
+            } else if (bookId === 'what_next') {
+                title = "ماذا بعد؟";
+                opinion = "رأيي: دعوة صادقة للتأمل في المصير الإنساني والمسؤولية الفردية.";
+                link = "https://www.noor-book.com/كتاب-ماذا-بعد-pdf";
+                summary = "يطرح الكتاب تساؤلات وجودية حول مستقبل البشرية في ظل التطور التكنولوجي المتسارع وغياب القيم الروحية. يهدف الكتاب إلى توسيع آفاق القارئ حول مغزى الحياة وتحديات العصر القادم، مشجعاً على إيجاد توازن بين المادة والروح وبين العلم والإيمان لضمان مستقبل أفضل للأجيال القادمة.";
+            }
+            else if (bookId === 'hist1') {
+                title = "البداية والنهاية";
+                opinion = "رأيي: موسوعة تاريخية تجعلك تشعر أنك تشاهد التاريخ حياً أمام عينيك.";
+                link = "https://www.noor-book.com/كتاب-البداية-والنهاية-pdf";
+                summary = "يعد هذا الكتاب لابن كثير مرجعاً شاملاً في التاريخ الإسلامي والعالمي. يبدأ من خلق العرش والسماوات والأرض وقصص الأنبياء، مروراً بالسيرة النبوية والخلافة الراشدة، وصولاً إلى أحداث القرن الثامن الهجري. يتميز بمنهجه النقدي في جمع الروايات، مما يجعله كنزاً معرفياً لكل باحث عن الحقيقة التاريخية والدروس والعبر.";
+            } else if (bookId === 'lang1') {
+                title = "القاموس المحيط";
+                opinion = "رأيي: أعظم حارس للغة العربية، يجمع شتات الكلمات ببراعة فائقة.";
+                link = "https://www.noor-book.com/كتاب-القاموس-المحيط-pdf";
+                summary = "يعتبر الفيروز آبادي في هذا المعجم من أهم اللغويين الذين ضبطوا أصول الكلمات العربية ومعانيها. يتميز القاموس بدقة ترتيبه وكثرة مادته اللغوية، حيث ظل المرجع الأول للعلماء والأدباء لقرون طويلة في معرفة غريب اللغة وصحيحها، ويمثل ذروة الإبداع في علم المعاجم الذي حفظ لنا هويتنا اللغوية.";
+            } else if (bookId === 'lit1') {
+                title = "ديوان المتنبي";
+                opinion = "رأيي: خلاصة الحكمة والشموخ العربي في كلمات لن يمحيها الزمن.";
+                link = "https://www.noor-book.com/كتاب-ديوان-المتنبى-pdf";
+                summary = "يحتوي الديوان على قصائد أبي الطيب المتنبي التي تمثل قمة الشعر العربي في الفخر والمدح والحكمة. أشعاره ليست مجرد كلمات، بل هي دروس في عزة النفس وصراع الإنسان مع القدر، حيث تجري أبياته على ألسنة الناس كأمثال سائرة، مما يجعله يمثل أوج العبقرية الشعرية التي لم تتكرر.";
+            } else if (bookId === 'religion1') {
+                title = "الرحيق المختوم";
+                opinion = "رأيي: أفضل سيرة نبوية كتبت بأسلوب عصري يجمع بين الدقة والعاطفة.";
+                link = "https://www.noor-book.com/كتاب-الرحيق-المختوم-pdf";
+                summary = "يتناول صفي الرحمن المباركفوري أحداث السيرة النبوية من المولد الشريف إلى الوفاة بأسلوب منهجي دقيق. يتميز الكتاب بتوثيق الروايات والتحليل التاريخي العميق، مما يوفر للقارئ رؤية واضحة وشاملة لدعوة الإسلام والظروف السياسية والاجتماعية التي أحاطت بها، وقد نال شهرة عالمية لدقته وسلاسة عرضه للأحداث.";
+            } else if (bookId === 'scil') {
+                title = "تاريخ موجز للزمن";
+                opinion = "رأيي: رحلة مذهلة تبسط أعقد أسرار الكون لكل إنسان شغوف.";
+                link = "https://www.noor-book.com/كتاب-تاريخ-موجز-للزمان-pdf";
+                summary = "يهدف عالم الفيزياء ستيفن هوكينغ في هذا الكتاب إلى تبسيط المفاهيم المعقدة مثل الثقوب السوداء، الانفجار العظيم، وميكانيكا الكم لغير المتخصصين. يحاول الإجابة على الأسئلة الجوهرية حول نشأة الكون وكيفية تطوره وما هو مصيره النهائي، مما يجعله جسراً رائعاً بين العلم والجمهور العام في فهم أسرار الوجود.";
+            }
+            else if (bookId === 'sophie') {
+                title = "عالم صوفي";
+                opinion = "رأيي: أفضل رواية لعالم الفلسفة، يجعلك تتساءل عن كل شيء حولك.";
+                link = "https://www.noor-book.com/كتاب-عالم-سوفي-pdf";
+                summary = "تأخذ هذه الرواية للقارئ في رحلة مشوقة عبر تاريخ الفلسفة الغربية، من الفلاسفة الطبيعيين الأوائل إلى الوجودية المعاصرة. بأسلوب روائي عبقري، يتعلم القارئ مع البطلة صوفي كيف يطرح الأسئلة الكبرى حول الوجود والهوية، مما يحول الفلسفة من مادة جافة إلى مغامرة عقلية ممتعة تغير نظرتك تماماً للحياة والواقع.";
+            } else if (bookId === 'tech1') {
+                title = "القانون في الطب";
+                opinion = "رأيي: معجزة ابن سينا التي أضاءت طريق الطب في الشرق والغرب.";
+                link = "https://www.noor-book.com/كتاب-القانون-في-الطب-pdf";
+                summary = "يعد هذا الكتاب لابن سينا موسوعة طبية شاملة ظلت تدرس في الجامعات الأوروبية لمئات السنين. يتناول تشريح جسم الإنسان، تشخيص الأمراض وعلاجاتها، واستخدام العقاقير الطبية بأسلوب يمزج بين الملاحظة العلمية الدقيقة والفلسفة الطبية، مما يجعله إرثاً حضارياً عظيماً يعكس تقدم العلوم في العصر الذهبي للإسلام.";
+            } else if (bookId === 'art1') {
+                title = "قصة الفن";
+                opinion = "رأيي: رحلة بصرية وتاريخية تجعلك تتذوق الجمال في كل عمل فني.";
+                link = "https://www.noor-book.com/كتاب-تاريخ-الفن-pdf";
+                summary = "يوضح المؤلف إرنست غومبريتش في هذا العمل الكلاسيكي كيف تطور الإبداع البشري بتغير الأفكار والمعتقدات عبر العصور، من رسوم الكهوف إلى الفن المعاصر. يساعد الكتاب القارئ على فهم الرسائل الخلفية وراء الأعمال الفنية الكبرى وتذوق الجمال، مقدماً سرداً ممتعاً يربط الفن بحياة الإنسان وتاريخه الطويل.";
+            }
+
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-text').innerText = opinion + "\n\n" + summary;
+            document.getElementById('read-link').href = link;
+            document.getElementById('opinion-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('opinion-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
